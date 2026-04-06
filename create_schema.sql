@@ -20,8 +20,10 @@ CREATE TABLE books (
     book_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(256) NOT NULL,
     publication_year YEAR NOT NULL,
-    author_id INT NOT NULL REFERENCES authors(author_id),
-    genre_id INT NOT NULL REFERENCES genres(genre_id)
+    author_id INT NOT NULL,
+    genre_id INT NOT NULL,
+    FOREIGN KEY (author_id) REFERENCES authors(author_id),
+    FOREIGN KEY (genre_id) REFERENCES genres(genre_id)
 );
 
 CREATE TABLE users (
@@ -32,10 +34,12 @@ CREATE TABLE users (
 
 CREATE TABLE borrowed_books (
     borrow_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    book_id INT NOT NULL REFERENCES books(book_id),
-    user_id INT NOT NULL REFERENCES users(user_id),
+    book_id INT NOT NULL,
+    user_id INT NOT NULL,
     borrow_date DATE NOT NULL,
-    return_date DATE
+    return_date DATE,
+    FOREIGN KEY (book_id) REFERENCES books(book_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
 
 INSERT INTO authors (author_name)
